@@ -1,23 +1,25 @@
 # Personal Webpage
 
-A personal portfolio website developed to showcase my profile, projects, technical skills, and certifications as a developer.
+A responsive personal portfolio website built to showcase my profile, development projects, technical skills, and certifications.
 
 ## Overview
 
-This project is my personal portfolio, designed to present my journey as a developer and provide a central place to explore my work, skills, and professional background.
+This portfolio presents my journey into software development through a clean, modern interface. It brings together my professional background, selected projects, certifications, and contact information in one place.
 
-The website includes a personal introduction, a project showcase, a dynamic certification gallery, and direct contact links.
+The website is built with HTML, CSS, and Vanilla JavaScript, using Bootstrap for responsive layout components.
 
 ## Features
 
-- **Personal Introduction:** A brief presentation of my background and professional goals.
-- **Projects Showcase:** A visual gallery featuring selected development projects.
-- **Certifications Gallery:** Dynamically generated certification cards.
-- **Search Functionality:** Search certifications by name.
-- **Category Filters:** Filter certifications by Development, English, and Soft Skills.
+- **Personal Introduction:** Overview of my background and professional goals.
+- **Projects Showcase:** Visual gallery of selected development projects.
+- **Interactive Project Previews:** Open project previews in a reusable modal on supported screen sizes.
+- **Certifications Gallery:** Dynamically generated certificate cards using data from a JSON file.
+- **Search and Filtering:** Search certificates by name and filter them by category.
+- **Certificate Previews:** View certificates in an interactive modal.
 - **CV Download:** Download my resume directly from the website.
-- **Contact Section:** Direct access to my GitHub, LinkedIn, and email.
-- **Responsive Design:** Layout adapted to different screen sizes using Bootstrap.
+- **Contact Links:** Direct access to GitHub, LinkedIn, and email.
+- **Responsive Design:** Adapted layouts for desktop, tablet, and mobile devices.
+- **Keyboard Interaction:** Support for keyboard navigation and activation of interactive cards.
 
 ## Technologies
 
@@ -38,18 +40,19 @@ personal-webpage/
 │
 ├── src/
 │   ├── data/
-│   │   ├── certificates.json
 │   │   ├── certificates/
 │   │   ├── CV/
-│   │   └── gif/
+│   │   ├── gif/
+│   │   └── certificates.json
 │   │
 │   └── styles/
 │       └── style.css
 │
 ├── index.html
 ├── index.js
+├── package-lock.json
 ├── package.json
-└── README.md
+└── Readme.md
 ```
 
 ## Getting Started
@@ -70,7 +73,7 @@ git clone https://github.com/jonathangalimberti/personal-webpage.git
 
 2. Open the project folder in Visual Studio Code.
 
-3. Start the project using Live Server.
+3. Start the application using Live Server.
 
 4. Open the local URL provided by the extension.
 
@@ -78,24 +81,19 @@ git clone https://github.com/jonathangalimberti/personal-webpage.git
 
 ## What I Learned
 
-While developing this project, I practiced and improved my understanding of:
+Through this project, I strengthened my understanding of:
 
-- Structuring web pages with semantic HTML.
-- Creating responsive layouts with Bootstrap.
-- Manipulating the DOM using Vanilla JavaScript.
-- Working with asynchronous operations and the Fetch API.
+- Building semantic and accessible HTML structures.
+- Creating responsive layouts with CSS and Bootstrap.
+- Organizing CSS with reusable components and custom properties.
+- Manipulating the DOM with Vanilla JavaScript.
+- Handling asynchronous operations with the Fetch API.
 - Retrieving and processing JSON data.
-- Implementing dynamic content rendering.
-- Creating search and filtering functionality.
-- Organizing project assets and files.
-
-## Future Improvements
-
-- Improve the overall UI and user experience.
-- Add more projects to the portfolio.
-- Expand the certification gallery.
-- Improve accessibility and responsive behavior.
-- Refactor JavaScript functionality for better maintainability.
+- Dynamically rendering content.
+- Implementing combined search and filtering functionality.
+- Managing events through event delegation.
+- Improving keyboard accessibility and user interaction.
+- Structuring and maintaining a front-end project.
 
 ## Author
 
@@ -106,4 +104,4 @@ While developing this project, I practiced and improved my understanding of:
 
 ---
 
-*Built with curiosity, continuous learning, and a passion for web development.*
+_Built with curiosity, continuous learning, and a passion for web development._

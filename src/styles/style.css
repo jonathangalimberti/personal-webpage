@@ -1,71 +1,1250 @@
+/* ========================================
+   1. DESIGN TOKENS
+======================================== */
+
+:root {
+  color-scheme: dark;
+
+  --color-background: #151720;
+
+  --color-surface: rgba(35, 38, 51, 0.72);
+  --color-surface-solid: #252836;
+  --color-surface-hover: rgba(53, 56, 73, 0.85);
+  --color-surface-light: rgba(197, 182, 229, 0.12);
+
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-hover: rgba(197, 182, 229, 0.35);
+
+  --color-primary: #c5b6e5;
+  --color-primary-hover: #d7ccef;
+
+  --color-text: #f2f0f5;
+  --color-text-muted: #b1afbd;
+
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 14px 35px rgba(0, 0, 0, 0.3);
+
+  --glass-blur: 16px;
+
+  --radius-small: 10px;
+  --radius-medium: 16px;
+  --radius-large: 22px;
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  --content-width: 1120px;
+  --section-spacing: 1.5rem;
+}
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+
 html {
-  scroll-padding-top: 80px; /* altura del header */
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.6;
+}
+
+body,
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+::selection {
+  color: var(--color-background);
+  background-color: var(--color-primary);
+}
+
+/* ========================================
+   3. SHARED SECTION LAYOUT
+======================================== */
+
+#hero,
+.about-section,
+.projects-section,
+.certificates-section,
+.certificates-library,
+.contact-section {
+  width: calc(100% - 2rem);
+  max-width: var(--content-width);
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-section,
+.projects-section,
+.certificates-section,
+.certificates-library,
+.contact-section {
+  margin-top: var(--section-spacing);
+  margin-bottom: var(--section-spacing);
+}
+
+.about-section,
+.projects-section,
+.certificates-section,
+.certificates-library,
+.contact-section,
+.hero-card {
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-card);
+
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* ========================================
+   4. NAVBAR
+======================================== */
+
+#navbar {
+  position: sticky;
+  top: 1rem;
+  z-index: 1030;
+
+  width: calc(100% - 2rem);
+  max-width: var(--content-width);
+
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+
+  background: rgba(25, 27, 37, 0.82);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  box-shadow: var(--shadow-card);
+
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+#navbar .container-fluid {
+  gap: 1rem;
+}
+
+#initials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  margin: 0;
+
+  color: var(--color-primary);
+
+  font-size: 1.75rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: color var(--transition-fast);
+}
+
+#initials:hover {
+  color: var(--color-primary-hover);
+}
+
+#initials span {
+  color: var(--color-text-muted);
+
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+#ulNav {
+  gap: 0.35rem;
+}
+
+#ulNav .nav-link {
+  padding: 0.55rem 0.85rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+
+  border-radius: var(--radius-small);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+#ulNav .nav-link:hover,
+#ulNav .nav-link:focus-visible,
+#ulNav .nav-link.active {
+  color: var(--color-text);
+  background-color: var(--color-surface-hover);
+}
+
+.navbar-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.navbar-social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.4rem;
+
+  border-radius: var(--radius-small);
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.navbar-social-links a:hover {
+  background-color: var(--color-surface-hover);
+  transform: translateY(-2px);
+}
+
+.navbar-social-links img {
+  display: block;
+
+  width: 26px;
+  height: 26px;
+
+  object-fit: contain;
+}
+
+#navbar .navbar-toggler {
+  padding: 0.4rem 0.55rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+
+  box-shadow: none;
+}
+
+#navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(197, 182, 229, 0.2);
+}
+
+#navbar .navbar-toggler-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ========================================
+   5. HERO SECTION
+======================================== */
+
+.hero-section {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-card {
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-card > .row {
+  margin: 0;
+  gap: 2rem;
+}
+
+.hero-introduction {
+  padding: 0;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.hero-badge img {
+  width: 32px;
+  height: 32px;
+
+  object-fit: contain;
+}
+
+.hero-badge p {
+  margin: 0;
+
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-content h1 {
+  max-width: 650px;
+  margin: 0;
+
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.hero-content p {
+  max-width: 560px;
+  margin: 0;
+
+  color: var(--color-text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+
+  margin-top: 0.75rem;
+}
+
+.hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  min-height: 46px;
+  padding: 0.7rem 1.2rem;
+
+  font-weight: 600;
+
+  border-radius: var(--radius-small);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-actions .btn-primary {
+  color: #211c2b;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.hero-actions .btn-primary:hover {
+  color: #211c2b;
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.hero-actions .btn-outline-light {
+  color: var(--color-text);
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.hero-actions .btn-outline-light:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-hover);
 }
 
 .toggle-icon {
-  filter: invert(1);
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
 }
 
-button:hover {
-  .toggle-icon {
-    filter: invert(0);
-  }
-}
+.hero-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-#container {
-  min-height: 50vh;
-}
-
-.card-grow:hover {
-  animation-name: zoomInCard;
-  animation-duration: 1s;
-  animation-timing-function: normal;
-  animation-fill-mode: both;
-}
-
-input[type="search"]::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
+  padding: 0;
 }
 
 .profile-img {
+  display: block;
+
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  border: 4px solid rgba(197, 182, 229, 0.25);
   border-radius: 50%;
-  box-shadow: 16px -11px 30px 5px #000000e0;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
 }
 
-.card-cert {
+/* ========================================
+   6. ABOUT SECTION
+======================================== */
+
+.about-section {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-description h2,
+.about-technologies h3 {
+  margin-bottom: 1.25rem;
+
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+}
+
+.about-description p {
+  max-width: 650px;
+  margin-bottom: 1rem;
+
+  color: var(--color-text-muted);
+  line-height: 1.85;
+}
+
+.about-description p:last-child {
+  margin-bottom: 0;
+}
+
+.about-technologies {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.technologies-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.technology-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 105px;
+  height: 105px;
+
+  padding: 1rem;
+
+  background: rgba(220, 213, 235, 0.13);
+
+  border: 1px solid rgba(220, 213, 235, 0.2);
+  border-radius: var(--radius-medium);
+
+  transition:
+    transform var(--transition-normal),
+    background-color var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.technology-item img {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+.technology-item:hover {
+  transform: translateY(-4px);
+
+  background: rgba(220, 213, 235, 0.2);
+  border-color: var(--color-border-hover);
+}
+
+/* ========================================
+   7. PROJECTS SECTION
+======================================== */
+
+.projects-section {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.projects-header,
+.certificates-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.projects-header h2,
+.certificates-header h2 {
+  margin: 0;
+
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+}
+
+.projects-header a,
+.certificates-header a {
+  color: var(--color-primary);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: color var(--transition-fast);
+}
+
+.projects-header a:hover,
+.certificates-header a:hover {
+  color: var(--color-primary-hover);
+}
+
+.projects-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+  gap: 1.5rem;
+}
+
+.project-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+}
+.project-overlay,
+.certificate-overlay {
+  position: absolute;
+  inset: auto 0 0;
+
+  color: var(--color-text);
+  font-weight: 600;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.project-overlay {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  background: rgba(21, 23, 32, 0.88);
+}
+
+.certificate-overlay {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: rgba(21, 23, 32, 0.9);
+}
+
+.project-card:hover .project-overlay,
+.certificate-card:hover .certificate-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   8. FEATURED CERTIFICATES
+======================================== */
+
+.certificates-section {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 240px));
+  justify-content: start;
+  gap: 1.25rem;
+}
+
+.certificate-card img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+}
+
+/* ========================================
+   9. CERTIFICATES LIBRARY
+======================================== */
+
+.certificates-library {
+  min-height: 60vh;
+
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.certificates-library-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+}
+
+.certificates-library-header h2 {
+  margin: 0;
+
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+}
+
+.certificates-library-header > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--color-primary);
+  font-size: 1.5rem;
+
+  text-decoration: none;
+
+  background: var(--color-surface-hover);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.certificates-library-header > a:hover {
+  background-color: var(--color-surface-light);
+  transform: translateX(-3px);
+}
+
+.certificates-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.certificate-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.certificate-search label,
+.certificate-filters legend {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.certificate-search input {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 0.65rem 0.9rem;
+
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.045);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.certificate-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.certificate-search input:focus {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.certificate-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.75rem 1rem;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.certificate-filters legend {
+  float: none;
+  width: 100%;
+
+  margin-bottom: 0.25rem;
+}
+
+.certificate-filters > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.certificate-filters input {
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.certificate-filters label {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+
+  cursor: pointer;
+
+  transition: color var(--transition-fast);
+}
+
+.certificate-filters label:hover {
+  color: var(--color-text);
+}
+
+/* Certificate preview modal */
+
+.certificate-modal-content {
+  color: var(--color-text);
+  background: var(--color-surface-solid);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-hover);
+}
+
+.certificate-modal-content .modal-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.certificate-modal-content .modal-title {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.certificate-modal-content .modal-body {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.certificate-modal-content .modal-body img {
+  display: block;
+
+  max-width: 100%;
+  max-height: calc(100vh - 180px);
+
+  object-fit: contain;
+}
+
+.certificate-card[role="button"],
+.project-card[role="button"] {
+  cursor: pointer;
+}
+
+.certificate-card[role="button"]:focus-visible,
+.project-card[role="button"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.no-certificates-message {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.project-card,
+.certificate-card {
   position: relative;
   overflow: hidden;
+
+  min-width: 0;
+
+  background: var(--color-surface-solid);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
 }
 
-.card-cert img {
-  width: 100%;
-  display: block;
+.project-card:hover,
+.certificate-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-hover);
 }
 
-.card-cert .overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 8px;
-  opacity: 0;
-  transition: 0.3s ease;
+/* ========================================
+   10. CONTACT SECTION
+======================================== */
+
+.contact-section {
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 
-.card-cert:hover .overlay {
-  opacity: 1;
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
 }
 
-@keyframes zoomInCard {
-  0% {
-    scale: 1;
+.contact-info {
+  max-width: 500px;
+}
+
+.contact-info h2 {
+  margin-bottom: 0.75rem;
+
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+}
+
+.contact-info p {
+  margin: 0;
+
+  line-height: 1.7;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+
+  text-decoration: none;
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.contact-links a:hover {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  width: 28px;
+  height: 28px;
+
+  color: #ffffff;
+
+  flex-shrink: 0;
+  object-fit: contain;
+
+  transition: color var(--transition-fast);
+}
+
+.contact-links a:hover .contact-icon {
+  color: var(--color-primary);
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.back-home-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-border-hover);
+  transform: translateX(-3px);
+}
+
+/* ========================================
+   11. FOOTER
+======================================== */
+
+footer {
+  padding-bottom: 1.5rem;
+}
+
+/* ========================================
+   12. TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 991.98px) {
+  #navbar {
+    padding: 0.75rem 1rem;
   }
-  100% {
-    scale: 1.08;
-    resize: both;
-    z-index: 10;
+
+  #navbar .navbar-collapse {
+    padding-top: 1rem;
+  }
+
+  #ulNav {
+    gap: 0.25rem;
+  }
+
+  .navbar-social-links {
+    padding: 0.75rem 0;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-technologies {
+    align-items: flex-start;
+  }
+
+  .technologies-list {
+    justify-content: flex-start;
+  }
+
+  .certificates-toolbar {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ========================================
+   13. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 767.98px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  #navbar {
+    top: 0.5rem;
+
+    width: calc(100% - 1.25rem);
+    margin-top: 0.5rem;
+
+    border-radius: var(--radius-medium);
+  }
+
+  #initials {
+    font-size: 1.5rem;
+  }
+
+  #initials span {
+    font-size: 0.8rem;
+  }
+
+  #ulNav .nav-link {
+    padding: 0.65rem 0.75rem;
+  }
+
+  #hero,
+  .about-section,
+  .projects-section,
+  .certificates-section,
+  .certificates-library,
+  .contact-section {
+    width: calc(100% - 1.25rem);
+  }
+
+  .hero-section {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-card {
+    padding: 1.75rem 1.35rem;
+  }
+
+  .hero-card > .row {
+    gap: 1.5rem;
+  }
+
+  .hero-introduction {
+    width: 100%;
+  }
+
+  .hero-badge {
+    margin-bottom: 1rem;
+  }
+
+  .hero-badge p {
+    font-size: 0.85rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+
+  .hero-content p {
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-image-container {
+    display: none;
+  }
+
+  .about-section,
+  .projects-section,
+  .certificates-section,
+  .certificates-library,
+  .contact-section {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .about-content {
+    gap: 2rem;
+  }
+
+  .about-technologies {
+    align-items: center;
+  }
+
+  .technologies-list {
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .technology-item {
+    width: 85px;
+    height: 85px;
+    padding: 0.75rem;
+  }
+
+  .projects-header,
+  .certificates-header {
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .projects-header a,
+  .certificates-header a {
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .certificate-overlay {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .certificates-toolbar {
+    gap: 1.25rem;
+  }
+
+  .certificate-filters {
+    gap: 0.65rem 0.85rem;
+  }
+
+  .contact-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .contact-links {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   14. SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  #initials {
+    font-size: 1.35rem;
+  }
+
+  #initials span {
+    font-size: 0.7rem;
+  }
+
+  .hero-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .technology-item {
+    width: 75px;
+    height: 75px;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-header,
+  .certificates-header {
+    flex-direction: column;
+  }
+
+  .projects-header a,
+  .certificates-header a {
+    text-align: left;
+  }
+}
+
+/* ========================================
+   15. HOVER ACCESSIBILITY
+======================================== */
+
+@media (hover: none) {
+  .project-overlay,
+  .certificate-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   16. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
