@@ -11,42 +11,88 @@
 </head>
 
 <body class="bg-black" id="body">
-  <header class="sticky-top" id="header">
+  <header id="header">
     <nav
-      class="container navbar navbar-expand-lg d-flex flex-row  flex-nowrap justify-content-between border rounded my-2 bg-black bg-gradient border-secondary sticky-top"
-      id="navbar">
-      <div class="container-fluid d-flex col-2 col-md-5 align-items-center justify-content-start gap-3">
-        <a href="#" class="fs-2 text-primary-emphasis fw-bolder m-0 link link-underline link-underline-opacity-0 text-break" onclick="goToHome()" id="initials">JG <span class="text-white fs-5 d-none d-md-inline">Frontend Developer</span></a>
-      </div>
-      <div class="container-fluid col-md" id="sections">
-        <div class="collapse navbar-collapse">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav nav-pills btn-outline-light" id="ulNav" >
+      class="container navbar navbar-expand-lg border rounded my-2 bg-black bg-gradient border-secondary sticky-top"
+      id="navbar"
+      aria-label="Main navigation"
+      data-bs-theme="dark"
+    >
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a
+          href="#home"
+          class="navbar-brand fs-2 text-primary-emphasis fw-bolder m-0 link link-underline link-underline-opacity-0 text-break"
+          onclick="goToHome()"
+          id="initials"
+        >
+          JG
+          <span class="text-white fs-5 d-none d-md-inline">Frontend Developer</span>
+        </a>
+
+        <!-- Mobile navigation toggler -->
+        <button
+          class="navbar-toggler border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#sections"
+          aria-controls="sections"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible navigation and social links -->
+        <div class="collapse navbar-collapse" id="sections">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav nav-pills" id="ulNav">
             <li class="nav-item">
-              <a class="nav-link text-white btn-outline-light" aria-current="page" href="#hero" >About me</a>
+              <a class="nav-link text-white" href="#about-me">About me</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white" href="#projects" >Projects</a>
+              <a class="nav-link text-white" href="#projects">Projects</a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-white" href="#certifications">Certificates</a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#contact">Contact</a>
+            </li>
           </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <a
+              class="navbar-brand text-white"
+              href="https://github.com/jonathangalimberti/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+              <img
+                src="./public/img/gthub.png"
+                alt=""
+                width="30"
+                height="24"
+                class="d-inline-block align-text-top img-fluid m-0"
+              />
+            </a>
+            <a
+              class="navbar-brand text-white"
+              href="https://www.linkedin.com/in/jonathan-galimberti-developer"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <img
+                src="./public/img/linkdin.png"
+                alt=""
+                width="30"
+                height="24"
+                class="d-inline-block align-text-top img-fluid m-0"
+              />
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="container-fluid d-flex justify-content-end align-items-center p-0 col-5 col-md">
-        <a class="navbar-brand text-white" target="_blank" href="https://github.com/jonathangalimberti/">
-          <img src="./public/img/gthub.png" alt="github" width="30" height="24"
-            class="d-inline-block align-text-top img-fluid m-0 toggle-icon" />
-        </a>
-        <a class="navbar-brand text-white" target="_blank"
-          href="https://www.linkedin.com/in/jonathan-galimberti-developer">
-          <img src="./public/img/linkdin.png" alt="linkdin" width="30" height="24"
-            class="d-inline-block align-text-top img-fluid m-0" />
-        </a>
-        <a class="navbar-brand text-white border-start border-secondary" href="#" id="toggle-mode" onclick="">
-          <img src="./public/img/moon.png" alt="Toggle-mode" width="30" height="24"
-            class="d-inline-block align-text-top img-fluid ms-3 toggle-icon" id="toggle-icon" />
-        </a>
       </div>
     </nav>
   </header>
