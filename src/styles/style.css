@@ -233,40 +233,6 @@ p {
   background-color: var(--color-surface-hover);
 }
 
-.navbar-social-links {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.navbar-social-links a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0.4rem;
-
-  border-radius: var(--radius-small);
-
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.navbar-social-links a:hover {
-  background-color: var(--color-surface-hover);
-  transform: translateY(-2px);
-}
-
-.navbar-social-links img {
-  display: block;
-
-  width: 26px;
-  height: 26px;
-
-  object-fit: contain;
-}
-
 #navbar .navbar-toggler {
   padding: 0.4rem 0.55rem;
 
@@ -314,13 +280,6 @@ p {
   gap: 0.75rem;
 
   margin-bottom: 1.5rem;
-}
-
-.hero-badge img {
-  width: 32px;
-  height: 32px;
-
-  object-fit: contain;
 }
 
 .hero-badge p {
@@ -409,13 +368,6 @@ p {
   color: var(--color-text);
   background-color: var(--color-surface-hover);
   border-color: var(--color-border-hover);
-}
-
-.toggle-icon {
-  width: 20px;
-  height: 20px;
-
-  object-fit: contain;
 }
 
 .hero-image-container {
@@ -676,34 +628,6 @@ p {
   font-weight: 650;
 }
 
-.certificates-library-header > a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  color: var(--color-primary);
-  font-size: 1.5rem;
-
-  text-decoration: none;
-
-  background: var(--color-surface-hover);
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
-
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.certificates-library-header > a:hover {
-  background-color: var(--color-surface-light);
-  transform: translateX(-3px);
-}
-
 .certificates-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -750,7 +674,6 @@ p {
 .certificate-search input:focus {
   background: rgba(255, 255, 255, 0.07);
   border-color: var(--color-primary);
-  outline: none;
 }
 
 .certificate-filters {
@@ -795,6 +718,25 @@ p {
 
 .certificate-filters label:hover {
   color: var(--color-text);
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.back-home-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-border-hover);
+  transform: translateX(-3px);
 }
 
 /* Certificate preview modal */
@@ -947,32 +889,12 @@ p {
   color: #ffffff;
 
   flex-shrink: 0;
-  object-fit: contain;
 
   transition: color var(--transition-fast);
 }
 
 .contact-links a:hover .contact-icon {
   color: var(--color-primary);
-}
-
-.back-home-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: var(--transition-fast);
-}
-
-.back-home-btn:hover {
-  color: var(--color-primary);
-  border-color: var(--color-border-hover);
-  transform: translateX(-3px);
 }
 
 /* ========================================
@@ -998,10 +920,6 @@ footer {
 
   #ulNav {
     gap: 0.25rem;
-  }
-
-  .navbar-social-links {
-    padding: 0.75rem 0;
   }
 
   .about-content {
